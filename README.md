@@ -69,6 +69,17 @@ This gives the agent a goal for the approval journey while keeping the outcome e
 
 For more on how e2e differs from other testing tools, see [e2e's framework comparisons](https://e2e.com/compare).
 
+## Using e2e in production CI
+
+The same test style can be used in a larger suite. e2e's [CI guide](https://github.com/e2e-inc/e2e/blob/main/docs/ci.mdx) describes a few useful controls:
+
+- **Parallel runs:** Set the worker count with `--workers`. Tests running in parallel need independent starting data.
+- **Action replay:** Share verified recordings from `.e2e/cache/` with CI. CI defaults to a read-only cache. A replayed `agent.act()` needs no model call; a cache miss may still call the model.
+- **Predictable checks:** Use exact assertions for release-critical outcomes. With committed recordings, `--strict-cache` fails stale replays instead of handing them back to the agent.
+- **Release gates:** Run the suite on pull requests and make the CI job a required check. Retries and flaky results are reported by the runner.
+
+This repo demonstrates one local workflow. It does not include a production CI deployment or a load benchmark.
+
 ## Quick start
 
 ### Prerequisites
