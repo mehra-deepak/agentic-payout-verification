@@ -14,6 +14,12 @@ A fictional fintech approval workflow demonstrating how a test can combine scrip
 
 ---
 
+## What is e2e?
+
+[e2e](https://e2e.com/) is an open-source testing framework for web and mobile apps. It supports regular scripted steps, and it also lets you describe a UI goal in plain language for an agent to carry out. Both styles can be used in the same test.
+
+On the web, e2e uses Playwright underneath. When an agent action has been verified, e2e can record and replay it on later runs. A new or stale action may need a model call.
+
 ## Problem statement
 
 Consider a fintech operations team reviewing a high-value payout. The operator signs in, reviews the account and transfer details, and confirms the release in a dialog. A test needs to verify that the intended payout reaches the Approved state.
@@ -61,9 +67,9 @@ The repeat run took approximately 70% less total time in this observation. The f
 
 ## Why e2e for this workflow?
 
-I chose e2e to demonstrate a runtime agent action alongside ordinary locators and assertions in one test. The login and final checks stay explicit, while `agent.act()` handles the approval goal. In the second run above, e2e replayed the verified action.
+I chose e2e to show how a team can put an agent-driven approval journey in the same test as exact login steps and outcome checks. The test uses `agent.act()` for the approval goal, then checks that the status is Approved and the expected account is visible.
 
-For this small, stable screen, a fully scripted Playwright test would also be a reasonable choice. The reason for using e2e here is to explore the agent-and-replay workflow and show where it fits in a test that still has exact assertions.
+The two runs above show the workflow in action. The first used three model calls; the second replayed the verified action. This is the behavior I wanted to explore with the demo.
 
 | Tool | Where it fits |
 |---|---|
