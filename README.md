@@ -101,11 +101,13 @@ package-lock.json             # Reproducible installation
 
 VaultPay is fictional. Login accepts any valid email and nonempty password, and approval changes only local UI state. No real money moves and no backend authentication occurs. Use dummy inputs.
 
-## Product feedback
+## Feedback for the e2e team
 
-The first configuration used Vercel AI Gateway and required `AI_GATEWAY_API_KEY`. For this demo, switching to the direct `@ai-sdk/google` provider let the test use a Google AI Studio key. A provider example for each supported model service would make initial setup easier to navigate.
-
-The initial `gemini-2.5-flash` run failed because Google reported that the model was unavailable to new users. Switching to the suggested `gemini-3.5-flash-lite` allowed both the live agent run and the replay to pass. A model-availability note alongside the example config could help developers avoid that first failed run.
+> [!TIP]
+> **Two things that would have helped during setup**
+>
+> - **Provider examples:** I started with Vercel AI Gateway and needed `AI_GATEWAY_API_KEY`. I switched to `@ai-sdk/google` to use my Google AI Studio key. A copy-paste Google provider example alongside the gateway quick start would make that choice easier to find.
+> - **Model availability:** Google rejected `gemini-2.5-flash` for new users and suggested `gemini-3.5-flash-lite`. Both runs above passed after the switch. A short note on checking model availability near the config example could save a failed first run.
 
 ---
 
