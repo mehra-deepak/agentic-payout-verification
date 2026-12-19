@@ -1,0 +1,19 @@
+{
+  "name": "vaultpay-payout-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.3"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "e2e run"
+  },
+  "devDependencies": {
+    "@ai-sdk/google": "4.0.146",
+    "@e2e-dev/web": "0.17.2",
+    "ai": "7.1.15",
+    "e2e": "0.26.1"
+  }
+}
