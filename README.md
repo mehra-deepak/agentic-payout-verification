@@ -71,12 +71,6 @@ Playwright drives the browser for e2e's web engine. With Playwright directly, we
 
 Once e2e has a verified recording, it can replay the action on later runs. That is the feature this demo exercises. A fresh or stale action may require a model call. [e2e's Playwright comparison](https://e2e.com/compare/playwright) covers the differences in more detail.
 
-### What to compare next
-
-The results above compare a live e2e run with its replay. No head-to-head timings against a direct Playwright test were collected.
-
-For a fair comparison, implement the same payout journey and assertions in Playwright and e2e, use the same machine and browser, and repeat each run several times. Report median duration, failure rate and setup effort. For agent runs, record model calls and token usage separately, and distinguish fresh runs from replay. A UI change to the confirmation button would also make a useful follow-up for measuring test maintenance.
-
 ## Quick start
 
 ### Prerequisites
