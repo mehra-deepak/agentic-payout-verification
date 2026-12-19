@@ -57,19 +57,15 @@ The repeat run took approximately 70% less total time in this observation. The f
 
 [e2e](https://e2e.com/) is an open-source testing framework for web and mobile apps. It supports regular scripted steps, and it also lets you describe a UI goal in plain language for an agent to carry out. Both styles can be used in the same test.
 
-On the web, e2e uses Playwright underneath. When an agent action has been verified, e2e can record and replay it on later runs. A new or stale action may need a model call.
+When an agent action has been verified, e2e can record and replay it on later runs. A new or stale action may need a model call.
 
 ### Why I chose it
 
-I chose e2e to show how a team can put an agent-driven approval journey in the same test as exact login steps and outcome checks. The test uses `agent.act()` for the approval goal, then checks that the status is Approved and the expected account is visible.
+The payout workflow has a predictable login and a clear final state. I used e2e's locators for the login, then `agent.act()` to ask the agent to approve the pending payout and confirm the transfer. The test checks that the status is Approved and the expected account is visible.
 
-The two runs above show the workflow in action. The first used three model calls; the second replayed the verified action. This is the behavior I wanted to explore with the demo.
+This gives the agent a goal for the approval journey while keeping the outcome explicit. The first run above used three model calls. The second replayed the verified action.
 
-### Why e2e on top of Playwright?
-
-Playwright drives the browser for e2e's web engine. With Playwright directly, we could script the approval clicks and assertions. Here, e2e lets us express the approval journey as a runtime goal with `agent.act()`, then verify the outcome with exact assertions.
-
-Once e2e has a verified recording, it can replay the action on later runs. That is the feature this demo exercises. A fresh or stale action may require a model call. [e2e's Playwright comparison](https://e2e.com/compare/playwright) covers the differences in more detail.
+For more on how e2e differs from other testing tools, see [e2e's framework comparisons](https://e2e.com/compare).
 
 ## Quick start
 
