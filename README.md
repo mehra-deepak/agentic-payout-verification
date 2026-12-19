@@ -73,18 +73,17 @@ I chose e2e to show how a team can put an agent-driven approval journey in the s
 
 The two runs above show the workflow in action. The first used three model calls; the second replayed the verified action. This is the behavior I wanted to explore with the demo.
 
-| Tool | Where it fits |
-|---|---|
-| [e2e](https://e2e.com/compare/playwright) | Combines scripted checks with runtime agent goals and action replay. Its web engine uses Playwright. The agent needs a model when there is no usable recording. |
-| [Playwright](https://playwright.dev/docs/intro) | A good fit for a fully scripted browser test with built-in assertions, parallelism and tracing. [Playwright Test Agents](https://playwright.dev/docs/test-agents) can also help plan, generate and repair tests. |
-| [Selenium](https://www.selenium.dev/documentation/overview/) | Useful for WebDriver-based suites and existing multi-language test stacks. [Selenium Grid](https://www.selenium.dev/documentation/grid/) distributes browser sessions across machines. |
-| [Cypress](https://docs.cypress.io/app/core-concepts/introduction-to-cypress) | Useful for web and component tests with an interactive runner. Its docs also cover AI-assisted test generation. |
+### Why e2e on top of Playwright?
+
+Playwright drives the browser for e2e's web engine. With Playwright directly, we could script the approval clicks and assertions. Here, e2e lets us express the approval journey as a runtime goal with `agent.act()`, then verify the outcome with exact assertions.
+
+Once e2e has a verified recording, it can replay the action on later runs. That is the feature this demo exercises. A fresh or stale action may require a model call. [e2e's Playwright comparison](https://e2e.com/compare/playwright) covers the differences in more detail.
 
 ### What to compare next
 
-The results above compare a live e2e run with its replay. No head-to-head timings against the other tools were collected.
+The results above compare a live e2e run with its replay. No head-to-head timings against a direct Playwright test were collected.
 
-For a fair comparison, implement the same payout journey and assertions in each runner, use the same machine and browser, and repeat each run several times. Report median duration, failure rate and setup effort. For agent runs, record model calls and token usage separately, and distinguish fresh runs from replay. A UI change to the confirmation button would also make a useful follow-up for measuring test maintenance.
+For a fair comparison, implement the same payout journey and assertions in Playwright and e2e, use the same machine and browser, and repeat each run several times. Report median duration, failure rate and setup effort. For agent runs, record model calls and token usage separately, and distinguish fresh runs from replay. A UI change to the confirmation button would also make a useful follow-up for measuring test maintenance.
 
 ## Quick start
 
