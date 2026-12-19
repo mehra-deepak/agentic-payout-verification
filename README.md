@@ -8,6 +8,8 @@
 [![Node.js](https://img.shields.io/badge/Node.js-22.22.3%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Gemini](https://img.shields.io/badge/Model-Gemini_3.5_Flash_Lite-4285F4?logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 
+[▶ Watch the 2-minute walkthrough](assets/walkthrough.mp4)
+
 A fictional fintech approval workflow demonstrating how a test can combine scripted interactions, an agent-driven UI journey, and deterministic verification.
 
 </div>
@@ -72,6 +74,16 @@ $env:GOOGLE_GENERATIVE_AI_API_KEY = "YOUR_KEY"
 npm test
 ```
 
+### Install and run on macOS, Linux or WSL
+
+```bash
+git clone https://github.com/mehra-deepak/agentic-payout-verification.git
+cd agentic-payout-verification
+npm ci
+export GOOGLE_GENERATIVE_AI_API_KEY="YOUR_KEY"
+npm test
+```
+
 The runner starts the app at `http://localhost:4173`. Chromium may download on the first run. Run `npm test` again to observe whether e2e replays the action. Gemini API quotas are separate from Google AI subscriptions.
 
 For a manual walkthrough, run `npm start` and open `http://localhost:4173`. Stop the manual server before running the test.
@@ -93,7 +105,9 @@ VaultPay is fictional. Login accepts any valid email and nonempty password, and 
 
 ## Product feedback
 
-Record observations from additional runs here, including the e2e version, reproduction steps and developer impact.
+The first configuration used Vercel AI Gateway and required `AI_GATEWAY_API_KEY`. For this demo, switching to the direct `@ai-sdk/google` provider let the test use a Google AI Studio key. A provider example for each supported model service would make initial setup easier to navigate.
+
+The initial `gemini-2.5-flash` run failed because Google reported that the model was unavailable to new users. Switching to the suggested `gemini-3.5-flash-lite` allowed both the live agent run and the replay to pass. A model-availability note alongside the example config could help developers avoid that first failed run.
 
 ---
 
