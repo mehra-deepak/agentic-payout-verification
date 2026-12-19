@@ -1,16 +1,8 @@
-<div align="center">
-
 # Agentic Payout Verification
-
-### Verify a high-value payout with e2e agent actions and exact assertions.
-
-[![e2e](https://img.shields.io/badge/e2e-0.26.1-536DFE)](https://e2e.com/)
-[![Node.js](https://img.shields.io/badge/Node.js-22.22.3%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![Gemini](https://img.shields.io/badge/Model-Gemini_3.5_Flash_Lite-4285F4?logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 
 A fictional fintech approval workflow demonstrating how a test can combine scripted interactions, an agent-driven UI journey, and deterministic verification.
 
-</div>
+<!-- Add your 2-minute walkthrough link here when it is ready. -->
 
 ---
 
@@ -67,7 +59,7 @@ The repeat run took approximately 70% less total time in this observation. The f
 
 On the web, e2e uses Playwright underneath. When an agent action has been verified, e2e can record and replay it on later runs. A new or stale action may need a model call.
 
-### Why we chose it
+### Why I chose it
 
 I chose e2e to show how a team can put an agent-driven approval journey in the same test as exact login steps and outcome checks. The test uses `agent.act()` for the approval goal, then checks that the status is Approved and the expected account is visible.
 
@@ -139,10 +131,3 @@ VaultPay is fictional. Login accepts any valid email and nonempty password, and 
 > - **Provider examples:** I started with Vercel AI Gateway and needed `AI_GATEWAY_API_KEY`. I switched to `@ai-sdk/google` to use my Google AI Studio key. A copy-paste Google provider example alongside the gateway quick start would make that choice easier to find.
 > - **Model availability:** Google rejected `gemini-2.5-flash` for new users and suggested `gemini-3.5-flash-lite`. Both runs above passed after the switch. A short note on checking model availability near the config example could save a failed first run.
 
----
-
-<div align="center">
-
-**Script the starting point. Delegate the journey. Assert the outcome.**
-
-</div>
