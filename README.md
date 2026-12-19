@@ -61,6 +61,8 @@ When an agent action has been verified, e2e can record and replay it on later ru
 
 ### Why I chose it
 
+Conventional scripted tests execute a sequence of actions defined in code. e2e also lets a test describe a goal for an agent to complete at runtime, alongside deterministic checks.
+
 The payout workflow has a predictable login and a clear final state. I used e2e's locators for the login, then `agent.act()` to ask the agent to approve the pending payout and confirm the transfer. The test checks that the status is Approved and the expected account is visible.
 
 This gives the agent a goal for the approval journey while keeping the outcome explicit. The first run above used three model calls. The second replayed the verified action.
