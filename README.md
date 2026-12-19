@@ -55,6 +55,23 @@ Two developer-reported runs on e2e 0.26.1 with `gemini-3.5-flash-lite` produced 
 
 The repeat run took approximately 70% less total time in this observation. The first run also reported 46% token caching, a separate measure from action replay. These two runs are illustrative and do not establish a general benchmark.
 
+## Why e2e for this workflow?
+
+The goal was to try a runtime agent action in the same test as ordinary locators and assertions. e2e lets us write the login and final checks explicitly, then use `agent.act()` for the approval journey. The second run above shows the runner replaying that action.
+
+| Tool | Where it fits |
+|---|---|
+| [e2e](https://e2e.com/compare/playwright) | Combines scripted checks with runtime agent goals and action replay. Its web engine uses Playwright. The agent needs a model when there is no usable recording. |
+| [Playwright](https://playwright.dev/docs/intro) | A good fit for a fully scripted browser test with built-in assertions, parallelism and tracing. [Playwright Test Agents](https://playwright.dev/docs/test-agents) can also help plan, generate and repair tests. |
+| [Selenium](https://www.selenium.dev/documentation/overview/) | Useful for WebDriver-based suites and existing multi-language test stacks. [Selenium Grid](https://www.selenium.dev/documentation/grid/) distributes browser sessions across machines. |
+| [Cypress](https://docs.cypress.io/app/core-concepts/introduction-to-cypress) | Useful for web and component tests with an interactive runner. Its docs also cover AI-assisted test generation. |
+
+### What to compare next
+
+The results above compare a live e2e run with its replay. No head-to-head timings against the other tools were collected.
+
+For a fair comparison, implement the same payout journey and assertions in each runner, use the same machine and browser, and repeat each run several times. Report median duration, failure rate and setup effort. For agent runs, record model calls and token usage separately, and distinguish fresh runs from replay. A UI change to the confirmation button would also make a useful follow-up for measuring test maintenance.
+
 ## Quick start
 
 ### Prerequisites
