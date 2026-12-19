@@ -14,9 +14,13 @@ A fictional fintech approval workflow demonstrating how a test can combine scrip
 
 ---
 
-## The problem
+## Problem statement
 
-An approval workflow has a predictable starting point and a precise outcome. The middle of the journey can change as the interface evolves. This project explores where a natural-language action fits alongside exact locators and assertions.
+Consider a fintech operations team reviewing a high-value payout. The operator signs in, reviews the account and transfer details, and confirms the release in a dialog. A test needs to verify that the intended payout reaches the Approved state.
+
+The login fields and final status are easy to identify with locators. The approval journey is the part this project explores: if the dialog or button labels change, how can the test express the operator's goal while still checking the outcome precisely?
+
+This mock isolates the UI workflow. A production payout test would also need to verify the backend transaction and its resulting state.
 
 ## What the demo shows
 
@@ -57,7 +61,9 @@ The repeat run took approximately 70% less total time in this observation. The f
 
 ## Why e2e for this workflow?
 
-The goal was to try a runtime agent action in the same test as ordinary locators and assertions. e2e lets us write the login and final checks explicitly, then use `agent.act()` for the approval journey. The second run above shows the runner replaying that action.
+I chose e2e to demonstrate a runtime agent action alongside ordinary locators and assertions in one test. The login and final checks stay explicit, while `agent.act()` handles the approval goal. In the second run above, e2e replayed the verified action.
+
+For this small, stable screen, a fully scripted Playwright test would also be a reasonable choice. The reason for using e2e here is to explore the agent-and-replay workflow and show where it fits in a test that still has exact assertions.
 
 | Tool | Where it fits |
 |---|---|
