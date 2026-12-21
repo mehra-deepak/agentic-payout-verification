@@ -24,6 +24,7 @@
     dt { color: #a9b8cc; } dd { margin: 0; font-weight: 600; }
     .badge { border-radius: 20px; padding: 3px 11px; background: #47371c; color: #ffdc93; }
     .approved { background: #153e35; color: #8bf0c4; }
+    .session-pill { display: inline-block; font-size: .8rem; padding: 2px 10px; border-radius: 999px; background: #153e35; color: #8bf0c4; margin-bottom: 6px; }
     dialog { color: inherit; width: min(90vw, 440px); }
     dialog::backdrop { background: #0009; }
     [hidden] { display: none !important; }
@@ -44,6 +45,7 @@
       </form>
     </section>
     <section class="card" id="dashboard" hidden>
+      <span class="session-pill">Session: Authenticated • Active</span>
       <h1>Payout Approval</h1>
       <p>Review the pending transfer.</p>
       <dl>
