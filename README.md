@@ -1,6 +1,6 @@
 # Agentic Payout Verification
 
-[Walkthrough video (2 min)](https://docs.google.com/videos/d/1T8rS8k8b8e0gtIx857pWxYW1xDTHuPDacHo5k780v2U/play?usp=sharing)
+[Walkthrough video](https://docs.google.com/videos/d/1T8rS8k8b8e0gtIx857pWxYW1xDTHuPDacHo5k780v2U/play?usp=sharing)
 
 A fictional fintech approval workflow demonstrating **zero-leak agentic testing**: deterministic login keeps credentials out of the AI agent's context, `agent.act()` drives the payout approval UI, and exact assertions plus a canary search across `.e2e/` verify nothing leaked into reports or action caches.
 
